@@ -1,0 +1,20 @@
+from art.attacks.poisoning import PoisoningAttackSVM
+from art.estimators.classification import SklearnClassifier
+from art.utils import load_dataset
+import numpy as np
+from sklearn.svm import SVC
+
+# Load the Iris dataset and train a Support Vector Machine (SVM) model
+(x_train, y_train), (x_test, y_test), _, _ = load_dataset('iris')
+model = SVC(kernel='rbf', probability=True)
+model.fit(x_train, y_train)
+
+# Wrap the model with ART classifier
+classifier = SklearnClassifier(model=model)
+
+# Create and execute a poisoning attack
+attack = PoisoningAttackSVM(classifier=classifier, step=0.01, eps=0.1)
+x_train_poisoned, y_train_poisoned = attack.poison(x_train, y_train)
+
+# Retrain model with poisoned data
+model.fit(x_train_poisoned, y_train_poisoned)

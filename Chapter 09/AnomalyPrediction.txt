@@ -1,0 +1,10 @@
+from sklearn.ensemble import IsolationForest
+import numpy as np
+# Generate sample data representing model accuracy over time
+accuracy_data = np.array([[0.95], [0.96], [0.92], [0.60], [0.94], [0.96], [0.93]])
+# Train an Isolation Forest model to detect anomalies
+model = IsolationForest(contamination=0.1)
+model.fit(accuracy_data)
+# Predict anomalies
+anomalies = model.predict(accuracy_data)
+print (f'Anomalies Detected: {anomalies}')

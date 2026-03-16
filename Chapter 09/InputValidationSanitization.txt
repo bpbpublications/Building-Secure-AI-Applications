@@ -1,0 +1,12 @@
+def validate_input(input_data):
+    # Validate data type and value ranges to ensure legitimate inputs
+    if not isinstance(input_data, (int, float)) or input_data < 0 or input_data > 100:
+        raise ValueError("Invalid input data")
+    return input_data
+
+# Example usage
+try:
+    validated_input = validate_input(user_input)
+except ValueError as e:
+
+print (f"Input validation failed: {e}")

@@ -1,0 +1,63 @@
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import rsa, padding
+from cryptography.hazmat.primitives import serialization
+
+# Generate RSA keys for signing and verification
+private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+public_key = private_key.public_key()
+
+# Serialize the public key to share with verification parties
+pem_public_key = public_key.public_bytes(
+    encoding=serialization.Encoding.PEM,
+    format=serialization.PublicFormat.SubjectPublicKeyInfo
+)
+with open("public_key.pem", "wb") as pem_out:
+    pem_out.write(pem_public_key)
+
+# Load the model file and sign it
+with open('model.pkl', 'rb') as model_file:
+    model_data = model_file.read()
+
+    # Create the hash object for the data
+    digest = hashes.Hash(hashes.SHA256())
+    digest.update(model_data)
+    model_hash = digest.finalize()
+
+    signature = private_key.sign(
+        model_hash,
+        padding.PSS(
+            mgf=padding.MGF1(hashes.SHA256()),
+            salt_length=padding.PSS.MAX_LENGTH
+        ),
+        hashes.SHA256()
+    )
+
+# Save the signature to a file
+with open('model_signature.sig', 'wb') as signature_file:
+    signature_file.write(signature)
+
+# Load the public key
+with open('public_key.pem', 'rb') as pem_in:
+    public_key = serialization.load_pem_public_key(pem_in.read())
+
+# Load the model and the signature
+with open('model.pkl', 'rb') as model_file:
+    model_data = model_file.read()
+
+with open('model_signature.sig', 'rb') as signature_file:
+    signature = signature_file.read()
+
+# Verify the signature
+try:
+    public_key.verify (
+        signature,
+        model_data,
+        padding.PSS (
+            mgf=padding.MGF1(hashes. SHA256()),
+            salt_length=padding.PSS.MAX_LENGTH
+        ),
+        hashes.SHA256()
+    )
+    print("Model integrity verified successfully.")
+except Exception as e:
+    print("Model integrity verification failed.", e)

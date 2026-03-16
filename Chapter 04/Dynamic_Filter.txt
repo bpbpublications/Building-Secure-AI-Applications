@@ -1,0 +1,11 @@
+import openai
+
+def dynamic_filter(input_text):
+    # Use a pre-trained model to evaluate the input
+    response = openai.Moderation.create(input=input_text)
+    if response['results'][0]['flagged']:
+        return "[Content Removed Due to Policy Violation]"
+    return input_text
+
+user_input = "This is an offensive and toxic statement."
+print(dynamic_filter(user_input)) # Output: [Content Removed Due to Policy Violation]

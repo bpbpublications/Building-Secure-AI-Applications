@@ -1,0 +1,8 @@
+-- Create a new role
+CREATE ROLE DataReader;
+
+-- Grant SELECT permission to the role
+GRANT SELECT ON YourTable TO DataReader;
+
+-- Add a user to the role
+ALTER ROLE DataReader ADD MEMBER YourUser;

@@ -1,0 +1,40 @@
+import jwt
+import datetime
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+SECRET_KEY = 'my_secret_key'
+# Generate a JWT Token
+def generate_token (user_id, role):
+    payload = {
+        'user_id': user_id,
+        'role': role,
+        'exp': datetime.datetime.utcnow () + datetime.timedelta(minutes=30)
+    }
+    return jwt.encode (payload, SECRET_KEY, algorithm='HS256')
+
+# Verify JWT Token
+def verify_token(token):
+    try:
+        decoded = jwt.decode (token, SECRET_KEY, algorithms=['HS256'])
+        return decoded
+    except jwt.expiredSignatureError:
+        return None
+    except jwt.invalidTokenError:
+        return None
+
+@app.route ('/api/predict', methods=['POST'])
+def predict ():
+    token = request.headers.get('Authorization')
+    if not token:
+        return jsonify ({'message': 'Token is missing'}), 401
+    decoded_token = verify_token(token)
+    if not decoded_token:
+        return jsonify ({'message': 'Invalid or expired token'}), 401
+
+    # Perform inference logic here
+    return jsonify ({'prediction': 'result'}), 200
+
+if __name__ == '__main__':
+    app.run ()

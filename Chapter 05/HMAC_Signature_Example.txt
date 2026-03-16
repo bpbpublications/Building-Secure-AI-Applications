@@ -1,0 +1,11 @@
+import hmac
+import hashlib
+
+# Secret key and message
+secret_key = b'supersecretkey'
+message = b'Sensitive data to be signed'
+
+# Create HMAC using SHA-256
+signature = hmac.new (secret_key, message, hashlib. sha256). Hexdigest ()
+
+print ("HMAC Signature:", signature)

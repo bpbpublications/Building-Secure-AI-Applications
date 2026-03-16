@@ -1,0 +1,19 @@
+import boto3
+from botocore.exceptions import ClientError
+
+# AWS Lambda function to isolate an EC2 instance based on detected anomalies
+
+def isolate_instance(instance_id):
+    ec2 = boto3.client('ec2')
+    try:
+        response = ec2.stop_instances(InstanceIds=[instance_id])
+        print(f"Instance {instance_id} has been stopped: {response}")
+    except ClientError as e:
+        print(f"Error stopping instance {instance_id}: {e}")
+
+# Trigger response based on detected anomaly
+anomaly_detected = True
+instance_id = 'i-0123456789abcdef0'
+
+if anomaly_detected:
+    isolate_instance(instance_id)

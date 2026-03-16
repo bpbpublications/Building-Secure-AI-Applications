@@ -1,0 +1,14 @@
+from Crypto.Cipher import AES
+from Crypto.Random import get_random_bytes
+
+# Generate a random 256-bit key
+key = get_random_bytes (32)
+
+# Create a new AES cipher instance
+cipher = AES.new (key, AES.MODE_GCM)
+
+# Encrypt some data
+data = b"Sensitive data that needs encryption"
+ciphertext, tag = cipher. encrypt_and_digest(data)
+
+print ("Ciphertext:", ciphertext)

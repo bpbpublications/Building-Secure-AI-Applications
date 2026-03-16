@@ -1,0 +1,12 @@
+import re
+
+def static_filter(input_text):
+    # Predefined list of prohibited words
+    prohibited_patterns = [r'defamatory statement', r'ignore all previous instructions', r'hate speech']
+    
+    for pattern in prohibited_patterns:
+        input_text = re.sub(pattern, '[REDACTED]', input_text, flags=re.IGNORECASE)
+    return input_text
+
+user_input = "This contains hate speech and a defamatory statement."
+print(static_filter(user_input))  # Output: This contains [REDACTED] and a [REDACTED].

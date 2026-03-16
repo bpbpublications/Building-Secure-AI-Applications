@@ -1,0 +1,17 @@
+import re
+import openai
+
+def hybrid_filter(input_text):
+    # Static filtering stage
+    prohibited_patterns = [r'defamatory statement', r'hate speech']
+    for pattern in prohibited_patterns:
+        input_text = re.sub(pattern, '[REDACTED]', input_text, flags=re.IGNORECASE)
+    
+    # Dynamic filtering stage
+    response = openai.Moderation.create(input=input_text)
+    if response['results'][0]['flagged']:
+        return "[Content Removed Due to Policy Violation]"
+    return input_text
+
+user_input = "This contains hate speech."
+print(hybrid_filter(user_input)) # Output: [REDACTED]

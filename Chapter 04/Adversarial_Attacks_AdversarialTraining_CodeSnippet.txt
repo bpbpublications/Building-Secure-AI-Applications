@@ -1,0 +1,17 @@
+# Modify the training loop to include adversarial examples
+for epoch in range (10):
+    for data, target in dataloader:
+        # Original training data
+        optimizer.zero_grad()
+        output = model(data)
+        loss = criterion (output, target)
+        loss.backward()
+        optimizer.step()
+
+        # Adversarial training
+        adversarial_data = fgsm_attack (model, data, target, epsilon=0.1)
+        optimizer.zero_grad()
+        output_adv = model(adversarial_data)
+        loss_adv = criterion (output_adv, target)
+        loss_adv.backward()
+        optimizer.step()

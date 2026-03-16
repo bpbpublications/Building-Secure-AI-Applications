@@ -1,0 +1,8 @@
+import hashlib
+
+def hash_log_entry(entry):
+    return hashlib. sha256(entry.encode()).hexdigest()
+
+log_entry = 'User accessed model at 2024-11-29 12:00:00'
+hashed_entry = hash_log_entry(log_entry)
+print (f'Hashed Log Entry: {hashed_entry}')

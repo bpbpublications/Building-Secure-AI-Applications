@@ -1,0 +1,16 @@
+from cryptography.hazmat.primitives.asymmetric import dh
+from cryptography.hazmat.primitives import serialization
+
+# Generate DH parameters
+parameters = dh.generate_parameters(generator=2, key_size=2048)
+
+# Generate private keys for two parties
+private_key_1 = parameters.generate_private_key ()
+private_key_2 = parameters.generate_private_key ()
+
+# Generate the shared secret
+shared_key_1 = private_key_1. exchange (private_key_2. public_key ())
+shared_key_2 = private_key_2. exchange (private_key_1. public_key ())
+
+print ("Shared secret for AI Key Distribution (Party 1):", shared_key_1)
+print ("Shared secret for AI Key Distribution (Party 2):", shared_key_2)

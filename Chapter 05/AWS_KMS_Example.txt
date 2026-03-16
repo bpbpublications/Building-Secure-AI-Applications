@@ -1,0 +1,11 @@
+import boto3
+# Create a KMS client
+kms_client = boto3.client('kms')
+
+# Generate a data encryption key
+response = kms_client. generate_data_key (KeyId='alias/your-key-alias', KeySpec='AES_256')
+
+# Encrypted and plaintext keys
+ciphertext_blob = response['CiphertextBlob']
+plaintext_key = response['Plaintext']
+print ("Generated plaintext key for AI Data Encryption:", plaintext_key)

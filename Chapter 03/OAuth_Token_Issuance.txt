@@ -1,0 +1,22 @@
+from flask import Flask, request, jsonify
+from oauthlib.oauth2 import WebApplicationServer
+from oauthlib.oauth2 import RequestValidator
+
+app = Flask(__name__)
+
+class MyRequestValidator (RequestValidator):
+    def validate_client_id (self, client_id, request, *args, **kwargs):
+        # Validate the client ID
+        return client_id == "trusted_client"
+
+validator = MyRequestValidator ()
+server = WebApplicationServer(validator)
+
+@app. route ('/api/token', methods=['POST'])
+def issue_token ():
+# Token issuance logic
+    headers, body, status = server. create_token_response (request.url, request. Method, request. Data, request. headers, {})
+    return body, status, headers
+
+if __name__ == '__main__':
+    app.run ()

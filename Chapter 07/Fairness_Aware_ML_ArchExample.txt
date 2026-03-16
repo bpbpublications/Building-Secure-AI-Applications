@@ -1,0 +1,21 @@
+import tensorflow as tf
+from tensorflow.keras import layers, models, Model
+import numpy as np
+
+# Define inputs for the main features and protected attribute.
+features_input = layers.Input(shape=(10,), name='features_input')
+protected_attribute_input = layers.Input(shape=(1,), name='protected_attribute_input')
+
+# Build a main classifier that predicts the primary task.
+classifier_hidden = layers.Dense(32, activation='relu')(features_input)
+classifier_output = layers.Dense(1, activation='sigmoid', name='classifier_output')(classifier_hidden)
+
+# Build an adversary model to predict the protected attribute from the classifier's hidden layers.
+adversary_hidden = layers.Dense(16, activation='relu')(classifier_hidden)
+adversary_output = layers.Dense(1, activation='sigmoid', name='adversary_output')(adversary_hidden)
+
+# Create a combined model for both tasks.
+adversarial_model = Model(inputs=[features_input, protected_attribute_input], outputs=[classifier_output, adversary_output])
+
+# Compile the model with two losses for the two outputs.
+adversarial_model.compile(optimizer='adam', loss={'classifier_output': 'binary_crossentropy', 'adversary_output': 'binary_crossentropy'})

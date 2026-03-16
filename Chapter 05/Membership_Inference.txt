@@ -1,0 +1,21 @@
+import numpy as np
+from sklearn.metrics import accuracy_score
+
+# Assume we have a trained model and training/test datasets
+model = ...  # Pre-trained AI model
+train_data = ...  # Training data
+test_data = ...  # Test data
+
+# Evaluate model confidence scores
+train_confidences = model.predict_proba(train_data)
+test_confidences = model.predict_proba(test_data)
+
+# Determine threshold to differentiate training and non-training samples
+threshold = np.mean(train_confidences) - np.std(train_confidences)
+
+# Check if a given sample was likely part of the training set
+sample_confidence = model.predict_proba([test_data [0]])
+if sample_confidence > threshold:
+    print ("Sample likely part of training set (potential memorization)")
+else:
+    print ("Sample likely not part of training set")

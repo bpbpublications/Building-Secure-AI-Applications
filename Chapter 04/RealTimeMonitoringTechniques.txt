@@ -1,0 +1,25 @@
+import re, openai, time
+
+rules = [r'sql injection', r'<script>', r'drop table', r'hate speech']
+log = {}
+
+def rule_monitor(input_text, user_id):
+    if any(re.search(p, input_text, re.IGNORECASE) for p in rules):
+        return "[Blocked: Policy Violation]"
+    
+    log.setdefault(user_id, []).append(time.time())
+    log[user_id] = [t for t in log[user_id] if t > time.time() - 10]
+
+    return "[Blocked: Rate Limit]" if len(log[user_id]) > 5 else input_text
+
+def model_monitor(input_text):
+    response = openai.Moderation.create(input=input_text)
+    return "[Blocked: Policy Violation]" if response['results'][0]['flagged'] else input_text
+
+def hybrid_monitor(input_text, user_id):
+    return rule_monitor(input_text, user_id) if "[Blocked" in rule_monitor(input_text, user_id) else model_monitor(input_text)
+
+
+print(rule_monitor("DROP TABLE users", user_id=1))  # [Blocked: Policy Violation]
+print(model_monitor("Offensive content here"))  # [Blocked: Policy Violation]
+print(hybrid_monitor("This input contains hate speech.", user_id=1))  # [Blocked: Policy Violation]

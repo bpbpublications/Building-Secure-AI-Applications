@@ -1,0 +1,15 @@
+import numpy as np
+
+def gaussian_mechanism(value, sensitivity, epsilon, delta):
+    sigma = sensitivity * np.sqrt(2 * np.log(1.25 / delta)) / epsilon
+    noise = np.random.normal(0, sigma)
+    return value + noise
+
+# Example value and parameters
+value = 100
+sensitivity = 1
+epsilon = 0.5
+delta = 1e-5
+
+noisy_value = gaussian_mechanism(value, sensitivity, epsilon, delta)
+print("Noisy Value:", noisy_value)

@@ -1,0 +1,17 @@
+import syft as sy
+import torch
+
+# Hook PyTorch to enable SMPC
+hook = sy.TorchHook(torch)
+
+# Create virtual workers
+alice = sy.VirtualWorker(hook, id="alice")
+bob = sy.VirtualWorker(hook, id="bob")
+
+# Secret sharing between workers
+x = torch.tensor ([5.0]). share (alice, bob)
+y = torch.tensor ([3.0]). Share (alice, bob)
+
+# Perform secure addition
+z = x + y
+print ("Secure addition result:", z.get ())

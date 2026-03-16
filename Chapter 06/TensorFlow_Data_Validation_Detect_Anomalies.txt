@@ -1,0 +1,10 @@
+import tensorflow_data_validation as tfdv
+
+# Assuming 'data.csv' is the dataset used for training
+train_stats = tfdv. generate_statistics_from_csv(data_location='data.csv')
+tfdv. visualize_statistics(train_stats)
+
+# Checking for anomalies compared to a baseline schema
+schema = tfdv. infer_schema(statistics=train_stats)
+anomalies = tfdv. validate_statistics (statistics=train_stats, schema=schema)
+tfdv. display_anomalies(anomalies)

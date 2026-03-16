@@ -1,0 +1,14 @@
+-- Create a master key
+CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'StrongPassword123';
+
+-- Create a certificate for TDE
+CREATE CERTIFICATE TDECert WITH SUBJECT = 'TDE Certificate';
+
+-- Create a database encryption key
+USE YourDatabase;
+CREATE DATABASE ENCRYPTION KEY
+WITH ALGORITHM = AES_256
+ENCRYPTION BY SERVER CERTIFICATE TDECert;
+
+-- Enable TDE
+ALTER DATABASE YourDatabase SET ENCRYPTION ON;

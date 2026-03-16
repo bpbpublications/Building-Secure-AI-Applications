@@ -1,0 +1,12 @@
+import sqlite3
+connection = sqlite3.connect("bookstore.db")
+cursor = connection. cursor ()
+
+# Vulnerable query (subject to SQL Injection)
+user_input = "' OR '1'='1"
+query = f"SELECT * FROM books WHERE title = '{user_input}';"
+cursor. Execute (query) # Vulnerable
+
+# Safe query (using parameterized queries)
+query = "SELECT * FROM books WHERE title =?"
+cursor. Execute (query, (user_input,)) # Secure

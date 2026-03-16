@@ -1,0 +1,13 @@
+def generalize_age(age):
+    if age < 20:
+        return "<20"
+    elif age <= 30:
+        return "20-30"
+    elif age <= 40:
+        return "30-40"
+    else:
+        return ">40"
+
+age_list = [18, 25, 34, 45]
+generalized_ages = [generalize_age(age) for age in age_list]
+print ("Generalized Ages:", generalized_ages)

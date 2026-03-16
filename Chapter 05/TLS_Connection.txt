@@ -1,0 +1,13 @@
+import socket
+import ssl
+
+# Define the server and port to connect to
+hostname = 'www.example.com'
+port = 443
+
+# Create a socket and wrap it with TLS
+context = ssl.create_default_context ()
+with socket.create_connection((hostname, port)) as sock:
+    with context.wrap_socket(sock, server_hostname=hostname) as ssock:
+        print ("TLS version:", ssock.version())
+        print ("Cipher used:", ssock.cipher())

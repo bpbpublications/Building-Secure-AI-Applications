@@ -1,0 +1,13 @@
+import shap
+import xgboost
+
+# Train a model
+model = xgboost.XGBClassifier()
+model.fit(X_train, y_train)
+
+# Create SHAP explainer and calculate SHAP values
+explainer = shap.TreeExplainer(model)
+shap_values = explainer.shap_values(X_test)
+
+# Visualize the SHAP values for a single prediction
+shap.force_plot(explainer.expected_value, shap_values[0], X_test.iloc[0])

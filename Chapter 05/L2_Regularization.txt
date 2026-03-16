@@ -1,0 +1,12 @@
+import tensorflow as tf
+from tensorflow.keras import layers, models, regularizers
+
+# Define a simple model with L2 regularization
+model = models.Sequential([
+    layers.Dense(64, activation='relu', kernel_regularizer=regularizers.l2(0.01), input_shape= (100,)),
+    layers.Dense(10, activation='softmax')
+])
+
+# Compile the model
+model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+print ("Model with L2 regularization created.")

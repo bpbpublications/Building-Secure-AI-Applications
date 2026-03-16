@@ -1,0 +1,20 @@
+import pandas as pd
+
+# Load dataset
+data = pd.read_csv('loan_applications.CSV')
+
+# Analyzing gender distribution
+gender_counts = data['gender'].value_counts()
+print("Gender Distribution:")
+print(gender_counts)
+
+# Analyzing race distribution
+race_counts = data['race'].value_counts()
+print("Race Distribution:")
+print(race_counts)
+
+# Check for significant imbalance
+if (gender_counts.max() / gender_counts.min()) > 2:
+    print("Warning: Significant gender imbalance detected.")
+if (race_counts.max() / race_counts.min()) > 2:
+    print("Warning: Significant race imbalance detected.")

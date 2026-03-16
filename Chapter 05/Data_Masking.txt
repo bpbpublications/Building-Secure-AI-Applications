@@ -1,0 +1,6 @@
+def mask_credit_card(card_number):
+    return "**** **** **** " + card_number [-4:]
+
+credit_cards = ["1234567812345678", "9876543298765432"]
+masked_cards = [mask_credit_card(card) for card in credit_cards]
+print ("Masked Credit Card Numbers:", masked_cards)

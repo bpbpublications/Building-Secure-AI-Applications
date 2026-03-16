@@ -1,0 +1,32 @@
+from sklearn.ensemble import IsolationForest
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+import numpy as np # Assumed library for dummy data
+from sklearn.model_selection import train_test_split # Assumed library for splitting data
+
+# Create dummy data for demonstration
+X, y = np.random.rand(100, 5), np.random.randint(0, 2, 100)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Fit Isolation Forest to detect anomalous samples
+clf = IsolationForest(contamination='auto', random_state=42)
+clf.fit(X_train)
+
+# Predict anomalies on both the training and test sets
+anomalies_train = clf.predict(X_train)
+anomalies_test = clf.predict(X_test)
+
+# Remove anomalous samples from both the training and test sets
+X_train_clean = X_train[anomalies_train == 1]
+y_train_clean = y_train[anomalies_train == 1]
+
+X_test_clean = X_test[anomalies_test == 1]
+y_test_clean = y_test[anomalies_test == 1]
+
+# Train a logistic regression model on the cleaned training dataset
+model_clean = LogisticRegression()
+model_clean.fit(X_train_clean, y_train_clean)
+
+# Evaluate the model on the cleaned test set
+y_pred_clean = model_clean.predict(X_test_clean)
+print("Accuracy after data sanitization:", accuracy_score(y_test_clean, y_pred_clean))

@@ -1,0 +1,15 @@
+import os
+import random
+
+def secure_delete(file_path, passes=3):
+    with open(file_path, 'ba+') as file:
+        length = file.tell()
+        for _ in range(passes):
+            file.seek(0)
+            file.write(os.urandom(length))
+    os.remove(file_path)
+
+# Example usage
+file_path = 'sensitive_data.txt'
+secure_delete(file_path)
+print (f"File '{file_path}' has been securely deleted.")

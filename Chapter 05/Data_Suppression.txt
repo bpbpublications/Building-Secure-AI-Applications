@@ -1,0 +1,6 @@
+data = {'Name': ['Alice', 'Bob', 'Charlie'], 'Age': [29, 34, 23], 'SSN': ['123-45-6789', '987-65-4321', '567-89-1234']}
+df = pd. Data Frame (data)
+
+# Suppress SSN column
+df_suppressed = df. Drop (columns=['SSN'])
+print ("Data after suppression:\n", df_suppressed)

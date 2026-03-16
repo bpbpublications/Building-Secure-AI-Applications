@@ -1,0 +1,18 @@
+import logging
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+logging.basicConfig(filename='api_access.log', level=logging.INFO)
+
+@app.route('/api/predict', methods=['POST'])
+def predict ():
+    user_ip = request.remote_addr
+    endpoint = request.path
+    user_agent = request.headers.get('User-Agent')
+    logging.info (f"Request from {user_ip} to {endpoint} with user-agent {user_agent}")
+    
+    # Perform prediction logic here
+    return jsonify ({'prediction': 'result'}), 200
+
+if __name__ == '__main__':
+    app.run ()

@@ -1,0 +1,16 @@
+import logging
+import numpy as np
+
+logging.basicConfig(filename='runtime_monitoring.log', level=logging.INFO)
+
+def monitor_inference(input_data, prediction):
+    # Log input data characteristics and prediction confidence level
+    logging.info (f"Input mean: {np.mean(input_data)}, Prediction confidence: {prediction['confidence']}")
+    # Trigger alert if confidence is unusually low
+    if prediction['confidence'] < 0.5:
+        logging.warning("Low confidence prediction detected!")
+
+# Example usage
+input_data = np.array([0.1, 0.2, 0.3])
+prediction = {'confidence': 0.4}
+monitor_inference(input_data, prediction)

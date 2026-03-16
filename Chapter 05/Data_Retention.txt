@@ -1,0 +1,25 @@
+import pandas as pd
+from datetime import datetime, timedelta
+
+# Sample data with timestamps
+data = {
+    'id': [1, 2, 3, 4],
+    'created_at': [
+        '2023-01-01',
+        '2023-06-01',
+        '2023-09-15',
+        '2024-01-01'
+    ]
+}
+
+# Convert to DataFrame and parse dates
+df = pd.DataFrame(data)
+df['created_at'] = pd.to_datetime(df['created_at'])
+
+# Define retention period (e.g., 6 months)
+retention_period = timedelta(days=180)
+current_date = datetime.now()
+
+# Filter records based on retention period
+df_retained = df[df['created_at'] >= (current_date - retention_period)]
+print ("Records retained after applying retention policy:\n", df_retained)

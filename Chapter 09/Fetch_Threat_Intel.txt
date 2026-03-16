@@ -1,0 +1,20 @@
+import requests
+import json
+
+# Example function to fetch threat intelligence data from a public threat feed
+def fetch_threat_intel():
+    url = 'https://api.threatintelplatform.com/v1/threatdata'
+    headers = {'Authorization': 'Bearer YOUR_API_KEY'}
+    response = requests.get(url, headers=headers)
+    if response.status_code == 200:
+        threat_data = json.loads(response.text)
+        return threat_data
+    else:
+        print(f"Failed to fetch threat intelligence: {response.status_code}")
+        return None
+
+# Example usage
+threat_data = fetch_threat_intel()
+if threat_data:
+    for threat in threat_data.get('threats', []):
+        print (f"Threat detected: {threat['description']} - IP: {threat['ip']}")

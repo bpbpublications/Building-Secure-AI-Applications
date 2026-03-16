@@ -1,0 +1,30 @@
+from cryptography. hazmat. primitives. ciphers import Cipher, algorithms, modes, hashes
+from cryptography. hazmat. primitives. kdf. pbkdf2 import PBKDF2HMAC
+from cryptography. hazmat. backends import default_backend
+import os
+
+# Key derivation and encryption setup
+backend = default_backend ()
+salt = os.urandom (16)
+kdf = PBKDF2HMAC (
+    algorithm=hashes.SHA256(),
+    length=32,
+    salt=salt,
+    iterations=100000,
+    backend=backend
+)
+key = kdf.derive (b'secure_password')
+
+# Encrypt the model update
+iv = os.urandom (12)
+cipher = Cipher(algorithms.AES(key), modes.GCM(iv), backend=backend)
+encryptor = cipher.encryptor()
+
+with open('updated_model.pkl', 'rb') as model_file:
+    plaintext = model_file.read()
+ciphertext = encryptor.update(plaintext) + encryptor.finalize()
+
+# Store the IV and tag for later verification
+iv_tag = iv + encryptor.tag
+with open('encrypted_model_update.enc', 'wb') as encrypted_file:
+    encrypted_file.write (iv_tag + ciphertext)

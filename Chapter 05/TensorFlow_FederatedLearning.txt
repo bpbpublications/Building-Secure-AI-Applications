@@ -1,0 +1,23 @@
+import tensorflow as tf
+import tensorflow_federated as tff
+
+# Create a sample dataset
+@tff.tf_computation(tf.string)
+def preprocess(dataset):
+    return dataset. batch (5). map (lambda x: tf. strings. lower(x))
+
+# Define the model
+def create_model ():
+    return tf.keras.Sequential ([
+        tf.keras.layers.Input(shape= (10,)),
+        tf.keras.layers.Dense(1, activation='sigmoid')
+    ])
+
+# Create a federated learning process
+iterative_process = tff. learning. build_federated_averaging_process (
+    model_fn=create_model,
+    client_optimizer_fn=lambda: tf.keras.optimizers.SGD(learning_rate=0.01),
+    server_optimizer_fn=lambda: tf.keras.optimizers.SGD(learning_rate=1.0)
+)
+
+print ("Federated learning process created.")

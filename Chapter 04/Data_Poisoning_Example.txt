@@ -1,0 +1,32 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.datasets import make_classification
+from sklearn.metrics import accuracy_score
+
+# Generate a simple binary classification dataset
+X, y = make_classification(n_samples=500, n_features=2, n_informative=2, n_redundant=0, n_clusters_per_class=1, random_state=42)
+
+# Introduce a label flipping attack (flipping 10% of labels)
+poisoned_indices = np.random.choice(len(y), size=int(0.1 * len(y)), replace=False)
+y[poisoned_indices] = 1 - y[poisoned_indices]
+
+# Split the dataset into training and testing sets
+train_size = int (0.8 * len(y))
+X_train, X_test = X [: train_size], X[train_size:]
+y_train, y_test = y [: train_size], y[train_size:]
+
+# Train a logistic regression model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Evaluate the model on the test set
+y_pred = model.predict(X_test)
+print ("Accuracy after label flipping attack:", accuracy_score(y_test, y_pred))
+
+# Visualize the poisoned data
+plt.scatter(X[:, 0], X[:, 1], c=y, cmap='bwr', alpha=0.6)
+plt.title("Poisoned Dataset with Flipped Labels")
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.show()
